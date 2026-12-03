@@ -1149,6 +1149,297 @@
     color:var(--faint);
   }
 
+  /* 偏好 / 禁忌 */
+  .pref-list{
+    display:flex;
+    flex-direction:column;
+    margin:6px 0 4px;
+    border-top:1px solid var(--line);
+  }
+  .pref-row{
+    display:grid;
+    grid-template-columns:44px minmax(0,1fr);
+    gap:14px;
+    align-items:start;
+    padding:12px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .pref-key{
+    font-family:var(--serif);
+    font-size:13px;
+    line-height:1.9;
+    letter-spacing:.18em;
+    color:var(--ice-deep);
+  }
+  .pref-row p{
+    margin:0;
+    font-size:12px;
+    line-height:1.95;
+    color:var(--muted);
+  }
+  .pref-row:last-child p{color:var(--ink-soft);}
+
+  .id-row dd{line-height:1.6;}
+  .id-row dd small{
+    display:block;
+    margin-top:3px;
+    font-size:9px;
+    font-weight:500;
+    letter-spacing:.02em;
+    line-height:1.5;
+    color:var(--faint);
+  }
+
+  /* 扭蛋机 */
+  .gacha{
+    margin-top:22px;
+    padding:34px 36px 26px;
+    overflow:hidden;
+    background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(244,251,255,.62));
+  }
+  .gacha::before{
+    content:"";
+    position:absolute;
+    top:-190px;right:-130px;
+    width:420px;height:420px;
+    border-radius:50%;
+    background:radial-gradient(circle,rgba(120,179,214,.16),transparent 68%);
+    pointer-events:none;
+  }
+  .gacha-head{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:flex-start;
+    justify-content:space-between;
+    gap:28px;
+  }
+  .gacha-intro h3{
+    margin:8px 0 6px;
+    font-size:26px;
+    font-weight:400;
+    letter-spacing:.1em;
+    color:var(--ink);
+  }
+  .gacha-intro > p{
+    max-width:440px;
+    font-size:12px;
+    line-height:1.9;
+    color:var(--muted);
+  }
+  .gacha-meter{
+    flex:0 0 auto;
+    padding-top:4px;
+    text-align:right;
+  }
+  .gacha-meter span{
+    display:block;
+    font-size:8px;
+    font-weight:600;
+    letter-spacing:.26em;
+    color:var(--faint);
+  }
+  .gacha-meter b{
+    display:block;
+    margin-top:2px;
+    font-size:12px;
+    font-weight:500;
+    letter-spacing:.1em;
+    color:var(--muted);
+  }
+  .gacha-meter i{
+    font-style:normal;
+    font-size:24px;
+    font-weight:300;
+    letter-spacing:.02em;
+    color:var(--ice-deep);
+    font-variant-numeric:tabular-nums;
+  }
+
+  .gacha-stage{
+    position:relative;
+    z-index:1;
+    display:grid;
+    grid-template-columns:320px minmax(0,1fr);
+    gap:34px;
+    align-items:center;
+    margin-top:8px;
+  }
+  .gacha-visual{padding-top:2px;}
+  .gacha-svg{
+    display:block;
+    width:100%;
+    max-width:320px;
+    margin:0 auto;
+    filter:drop-shadow(0 26px 28px rgba(52,92,122,.14));
+  }
+  .gacha-knob{transform-origin:150px 268px;}
+  .gacha-console{max-width:560px;}
+  .gacha-screen{
+    position:relative;
+    min-height:168px;
+    padding:21px 24px 20px;
+    border-radius:18px;
+    border:1px solid rgba(255,255,255,.96);
+    background:linear-gradient(150deg,rgba(224,243,252,.94),rgba(255,255,255,.7));
+    box-shadow:inset 0 1px 0 #fff,0 18px 34px -30px rgba(52,92,122,.75);
+    overflow:hidden;
+  }
+  .gacha-screen::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:repeating-linear-gradient(0deg,transparent 0 3px,rgba(255,255,255,.26) 3px 4px);
+    opacity:.38;
+    pointer-events:none;
+  }
+  .gacha-screen::after{
+    content:"";
+    position:absolute;
+    right:-44px;bottom:-54px;
+    width:150px;height:150px;
+    border-radius:50%;
+    border:1px solid rgba(120,179,214,.16);
+    box-shadow:0 0 0 18px rgba(120,179,214,.04),0 0 0 36px rgba(120,179,214,.025);
+    pointer-events:none;
+  }
+  .gacha-kicker{
+    position:relative;
+    z-index:1;
+    font-size:8px;
+    font-weight:600;
+    letter-spacing:.28em;
+    color:var(--faint);
+    text-transform:uppercase;
+  }
+  .gacha-text{
+    position:relative;
+    z-index:1;
+    margin-top:20px;
+    font-size:18px;
+    line-height:1.75;
+    letter-spacing:.04em;
+    color:var(--ink);
+  }
+  .gacha-text b{
+    display:block;
+    margin-bottom:4px;
+    font-size:9px;
+    font-weight:600;
+    letter-spacing:.2em;
+    color:var(--ice-deep);
+  }
+  .gacha-text span{display:block;}
+  .gacha-no{
+    position:absolute;
+    right:18px;bottom:14px;
+    z-index:1;
+    font-size:8.5px;
+    font-weight:600;
+    letter-spacing:.18em;
+    color:var(--faint);
+    font-variant-numeric:tabular-nums;
+  }
+  .gacha-btn{
+    min-width:154px;
+    margin-top:16px;
+    justify-content:center;
+  }
+  .gacha-btn svg{width:15px;height:15px;}
+  .gacha-btn:disabled{opacity:.62;cursor:wait;}
+  .gacha-hint{
+    margin-top:12px;
+    font-size:9px;
+    line-height:1.7;
+    letter-spacing:.04em;
+    color:var(--faint);
+  }
+  .gacha.is-drawing .gacha-knob{animation:knobTurn .85s cubic-bezier(.22,.8,.3,1);}
+  .gacha.is-drawing #gachaDrop{animation:capDrop .85s ease both;}
+  .gacha.is-reveal .gacha-text{animation:capPop .5s cubic-bezier(.2,.8,.3,1);}
+  @keyframes knobTurn{
+    0%{transform:rotate(0)}
+    55%{transform:rotate(150deg)}
+    100%{transform:rotate(180deg)}
+  }
+  @keyframes capDrop{
+    0%{opacity:0;transform:translateY(-28px)}
+    45%{opacity:1;transform:translateY(0)}
+    82%{opacity:1;transform:translateY(0)}
+    100%{opacity:0;transform:translateY(3px)}
+  }
+  @keyframes capPop{
+    0%{opacity:.2;transform:translateY(7px)}
+    100%{opacity:1;transform:translateY(0)}
+  }
+
+  .secret-bar{
+    position:relative;
+    z-index:1;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:20px;
+    margin-top:20px;
+    padding-top:19px;
+    border-top:1px dashed var(--line);
+  }
+  .secret-copy{display:flex;flex-direction:column;gap:4px;flex:0 0 auto;}
+  .secret-kicker{
+    font-size:8.5px;
+    font-weight:600;
+    letter-spacing:.22em;
+    color:var(--muted);
+  }
+  .secret-hint{
+    font-size:9px;
+    letter-spacing:.04em;
+    color:var(--faint);
+  }
+  .secret-row{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end;}
+  .secret-tag{
+    position:relative;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    min-width:92px;
+    padding:8px 14px;
+    border-radius:8px;
+    border:1px solid rgba(120,165,195,.28);
+    background:rgba(255,255,255,.52);
+    font-size:10.5px;
+    font-weight:600;
+    letter-spacing:.12em;
+    color:var(--ice-deep);
+    cursor:help;
+    overflow:hidden;
+    transition:border-color .3s var(--ease),background .3s var(--ease);
+  }
+  .secret-tag span{
+    filter:blur(4.5px);
+    opacity:.26;
+    transition:filter .35s var(--ease),opacity .35s var(--ease);
+  }
+  .secret-tag::after{
+    content:"";
+    position:absolute;
+    left:9%;right:9%;top:50%;
+    height:9px;
+    transform:translateY(-50%);
+    background:linear-gradient(90deg,#f6fbff,#eef8fd,#f8fcff);
+    border-radius:2px;
+    box-shadow:0 0 7px rgba(255,255,255,.9);
+    transition:opacity .35s var(--ease),transform .35s var(--ease);
+    pointer-events:none;
+  }
+  .secret-tag:hover,.secret-tag:focus-visible{
+    border-color:rgba(120,179,214,.55);
+    background:#fff;
+    outline:none;
+  }
+  .secret-tag:hover span,.secret-tag:focus-visible span{filter:blur(0);opacity:1;}
+  .secret-tag:hover::after,.secret-tag:focus-visible::after{opacity:0;transform:translateY(-50%) scaleX(.6);}
+
   /* ============ 空面板 ============ */
   .empty{
     position:relative;
@@ -1411,6 +1702,9 @@
     .panel{min-height:calc(100vh - 118px);scroll-margin-top:118px;}
     body.side-hidden .panel{min-height:100vh;scroll-margin-top:64px;}
     .gallery{columns:2;}
+    .gacha{padding:30px 28px 24px;}
+    .gacha-stage{grid-template-columns:minmax(0,250px) minmax(0,1fr);gap:26px;}
+    .gacha-svg{max-width:250px;}
   }
 
   @media (max-width:860px){
@@ -1421,6 +1715,12 @@
     .hero-lead{font-size:20px;}
     .hero-desc{max-width:none;}
     .file-grid,.lower-grid{grid-template-columns:1fr;}
+    .gacha-head{gap:18px;}
+    .gacha-stage{grid-template-columns:1fr;gap:2px;margin-top:4px;}
+    .gacha-visual{max-width:260px;margin:0 auto;}
+    .gacha-console{max-width:none;}
+    .secret-bar{flex-direction:column;align-items:flex-start;gap:12px;}
+    .secret-row{justify-content:flex-start;}
     .art-frame img{height:clamp(430px,72vw,560px);}
     .panel-head{padding-top:26px;}
     .empty{min-height:46vh;margin-top:24px;}
@@ -1448,6 +1748,16 @@
     .hero-actions .btn{flex:1 1 auto;padding:0 16px;}
     .gallery{columns:1;}
     .card{padding:26px 22px;border-radius:20px;}
+    .gacha{padding:26px 20px 22px;}
+    .gacha-head{flex-direction:column;gap:10px;}
+    .gacha-intro h3{font-size:22px;}
+    .gacha-meter{text-align:left;padding-top:0;}
+    .gacha-svg{max-width:220px;}
+    .gacha-screen{min-height:150px;padding:18px;}
+    .gacha-text{font-size:16px;margin-top:16px;}
+    .gacha-btn{width:100%;}
+    .secret-tag{min-width:0;padding:7px 10px;font-size:9.5px;}
+    .secret-row{width:100%;justify-content:flex-start;}
     .story{padding:32px 24px;}
     .story-mark{font-size:70px;right:18px;}
     .story-quote{font-size:14.5px;padding:15px 17px;}
@@ -1538,7 +1848,7 @@
 
   <div class="side-card">
     <div class="side-card-title">Fixed Stream</div>
-    <div class="side-card-value">每周工作日 · 21:30 以后</div>
+    <div class="side-card-value">每周 ≥4 天 · 下午大概率</div>
     <div class="side-card-status"><span class="pulse"></span>突击直播 · 随缘掉落</div>
   </div>
 
@@ -1602,7 +1912,7 @@
             </button>
           </div>
 
-          <div class="hero-note"><span class="pulse"></span>固定直播 · 每周工作日 21:30 以后</div>
+          <div class="hero-note"><span class="pulse"></span>固定直播 · 每周至少 4 天，大概率工作日下午</div>
         </div>
 
         <div class="hero-art">
@@ -1679,19 +1989,23 @@
       <div class="panel-head">
         <div class="eyebrow"><span class="idx">02</span>Character File</div>
         <h2>角色档案</h2>
-        <p class="desc">关于梧桐山谷里的这位树灵，以及她为什么在这里开播。</p>
+        <p class="desc">一棵梧桐树、一座山谷，和她收集记忆的理由。</p>
       </div>
 
       <div class="file-grid">
         <article class="card story">
           <div class="story-mark" aria-hidden="true">“</div>
-          <p>这是一个山谷，位于人类世界和妖怪世界的边缘。你看到的，是一棵梧桐树变成的美少女。</p>
-          <p>她在山谷里通过直播的方式收集人类的记忆。你的记忆，对于山谷的妖怪来说，是美味又营养的重要肥料呢。</p>
+          <p>这是一个山谷，位于人类世界和妖怪世界的边缘。<br>这是一棵梧桐树变成的美少女，在山谷通过直播的方式收集人类的记忆。</p>
+          <div class="pref-list">
+            <div class="pref-row"><span class="pref-key">喜欢</span><p>听故事，和人类聊天。</p></div>
+            <div class="pref-row"><span class="pref-key">讨厌</span><p>不尊重人，没有礼貌，满口主义不脚踏实地。</p></div>
+            <div class="pref-row"><span class="pref-key">禁忌</span><p>倾向原教旨；请勿以任何方式挖掘或传播中之人信息，一起守护虚拟的原始美好～</p></div>
+          </div>
           <div class="story-quote">「留下来吧。山谷的冬天很长，故事可以慢慢讲。」</div>
           <div class="tag-row">
             <span class="tag">梧桐树之灵</span>
+            <span class="tag">妖族</span>
             <span class="tag">记忆收集者</span>
-            <span class="tag">山谷常驻</span>
             <span class="tag">杂谈 · 游戏</span>
           </div>
         </article>
@@ -1706,16 +2020,18 @@
             <div class="id-seal">在册</div>
           </div>
           <dl class="id-list">
-            <div class="id-row"><dt>名字</dt><dd>忘言</dd></div>
-            <div class="id-row"><dt>种族</dt><dd>梧桐树之灵</dd></div>
-            <div class="id-row"><dt>首播日期</dt><dd>2023.08.23</dd></div>
-            <div class="id-row"><dt>直播内容</dt><dd>杂谈 / 游戏</dd></div>
+            <div class="id-row"><dt>姓名</dt><dd>忘言</dd></div>
+            <div class="id-row"><dt>别名</dt><dd>忘忘 / 忘仔 / 仔仔 / 姐姐</dd></div>
+            <div class="id-row"><dt>性别</dt><dd>女孩子</dd></div>
+            <div class="id-row"><dt>物种</dt><dd>梧桐树</dd></div>
+            <div class="id-row"><dt>种族</dt><dd>妖族</dd></div>
+            <div class="id-row"><dt>直播时间</dt><dd>每周至少 4 天<small>大概率工作日下午</small></dd></div>
+            <div class="id-row"><dt>直播任务</dt><dd>收集人类记忆<small>补充生长所需养分</small></dd></div>
             <div class="id-row"><dt>粉丝名</dt><dd>怪树黍</dd></div>
-            <div class="id-row"><dt>据点</dt><dd>梧桐山谷</dd></div>
           </dl>
           <div class="id-code">
             <span class="barcode" aria-hidden="true"></span>
-            <span>VALLEY · RESIDENT FILE</span>
+            <span>SINCE 2023.08.23 · VALLEY RESIDENT FILE</span>
           </div>
         </aside>
       </div>
@@ -1727,8 +2043,8 @@
             Stream Schedule · 直播时间
           </div>
           <div class="schedule-top">
-            <div class="schedule-time">21:30<small>以后</small></div>
-            <p>每周工作日<br>固定与你见面</p>
+            <div class="schedule-time">≥4<small>天 / 周</small></div>
+            <p>每周至少四天<br>大概率工作日下午</p>
           </div>
           <div class="week" aria-hidden="true">
             <span class="day on">一<i></i></span>
@@ -1740,10 +2056,10 @@
             <span class="day">日<i></i></span>
           </div>
           <div class="schedule-rows">
-            <div class="schedule-row"><b>固定直播</b><span>每周工作日，晚上 21:30 以后</span></div>
+            <div class="schedule-row"><b>常规直播</b><span>每周至少 4 天，大概率工作日下午</span></div>
             <div class="schedule-row"><b>突击直播</b><span>随缘掉落，请关注 B 站动态通知</span></div>
           </div>
-          <div class="schedule-note">* 具体时间以当天动态为准</div>
+          <div class="schedule-note">* 具体时间以当天动态为准，下午没等到就晚上来看看</div>
         </section>
 
         <section class="card link-card">
@@ -1766,6 +2082,119 @@
           <p class="link-note">直播通知、临时突击与日常动态，都会在这里更新。</p>
         </section>
       </div>
+
+      <!-- 扭蛋机 -->
+      <section class="gacha card" id="gacha" aria-labelledby="gachaTitle">
+        <div class="gacha-head">
+          <div class="gacha-intro">
+            <div class="eyebrow"><span class="idx">✦</span>Memory Capsule · 记忆扭蛋</div>
+            <h3 id="gachaTitle">山谷的扭蛋机</h3>
+            <p>每一颗胶囊，都藏着忘言的一小片日常。转动旋钮，抽一枚今天的记忆。</p>
+          </div>
+          <div class="gacha-meter">
+            <span>COLLECTION</span>
+            <b><i id="gachaCount">00</i> / 20</b>
+          </div>
+        </div>
+
+        <div class="gacha-stage">
+          <div class="gacha-visual" aria-hidden="true">
+            <svg class="gacha-svg" viewBox="0 0 300 400" role="img" aria-label="装着记忆胶囊的扭蛋机">
+              <defs>
+                <linearGradient id="gDome" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#ffffff" stop-opacity=".96"/>
+                  <stop offset=".58" stop-color="#ecf8ff" stop-opacity=".82"/>
+                  <stop offset="1" stop-color="#c9e6f7" stop-opacity=".6"/>
+                </linearGradient>
+                <linearGradient id="gBody" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#fbfeff"/>
+                  <stop offset="1" stop-color="#d5eaf7"/>
+                </linearGradient>
+                <linearGradient id="gKnob" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#f9feff"/>
+                  <stop offset="1" stop-color="#b9dcee"/>
+                </linearGradient>
+                <radialGradient id="gCapIce" cx="32%" cy="24%" r="78%">
+                  <stop offset="0" stop-color="#ffffff"/>
+                  <stop offset="1" stop-color="#9bcee6"/>
+                </radialGradient>
+                <radialGradient id="gCapWarm" cx="32%" cy="24%" r="78%">
+                  <stop offset="0" stop-color="#fffaf4"/>
+                  <stop offset="1" stop-color="#edc4a5"/>
+                </radialGradient>
+                <clipPath id="gDomeClip">
+                  <path d="M56 218 C56 106 96 48 150 48 C204 48 244 106 244 218 Z"/>
+                </clipPath>
+              </defs>
+
+              <ellipse cx="150" cy="386" rx="96" ry="9" fill="#9fc8df" opacity=".3"/>
+              <path d="M108 356h9v34h-9zM183 356h9v34h-9z" fill="#c7e3f2"/>
+              <rect x="34" y="214" width="232" height="156" rx="30" fill="url(#gBody)" stroke="#fbfeff" stroke-width="3"/>
+              <rect x="52" y="232" width="196" height="120" rx="22" fill="none" stroke="#b4d6e7" stroke-dasharray="3 7" opacity=".55"/>
+
+              <g clip-path="url(#gDomeClip)">
+                <path d="M56 218 C56 106 96 48 150 48 C204 48 244 106 244 218 Z" fill="url(#gDome)"/>
+                <g class="gacha-caps">
+                  <g transform="translate(96 168) rotate(-18)"><circle r="16" fill="#f8fdff" stroke="#9fcfe6"/><path d="M-16 0a16 16 0 0032 0z" fill="#b9e0f2"/><circle cx="-4" cy="-5" r="3.2" fill="#fff" opacity=".85"/></g>
+                  <g transform="translate(128 114) rotate(22)"><circle r="18" fill="url(#gCapWarm)" stroke="#e4b896"/><path d="M-18 0a18 18 0 0036 0z" fill="#fff" opacity=".55"/><circle cx="-5" cy="-6" r="3.6" fill="#fff" opacity=".85"/></g>
+                  <g transform="translate(172 142) rotate(-12)"><circle r="17" fill="url(#gCapIce)" stroke="#8fc6e1"/><path d="M-17 0a17 17 0 0034 0z" fill="#fff" opacity=".5"/><circle cx="-4" cy="-5" r="3.2" fill="#fff" opacity=".9"/></g>
+                  <g transform="translate(205 178) rotate(18)"><circle r="15" fill="#f8fdff" stroke="#9fcfe6"/><path d="M-15 0a15 15 0 0030 0z" fill="#bfe4f4"/><circle cx="-4" cy="-4" r="3" fill="#fff" opacity=".85"/></g>
+                  <g transform="translate(115 196) rotate(28)"><circle r="15" fill="url(#gCapIce)" stroke="#8fc6e1"/><path d="M-15 0a15 15 0 0030 0z" fill="#fff" opacity=".45"/></g>
+                  <g transform="translate(158 190) rotate(-24)"><circle r="16" fill="url(#gCapWarm)" stroke="#e4b896"/><path d="M-16 0a16 16 0 0032 0z" fill="#fff" opacity=".5"/></g>
+                  <g transform="translate(190 112) rotate(8)"><circle r="14" fill="url(#gCapIce)" stroke="#8fc6e1"/><path d="M-14 0a14 14 0 0028 0z" fill="#fff" opacity=".5"/></g>
+                  <g transform="translate(80 130) rotate(-30)"><circle r="14" fill="#f8fdff" stroke="#9fcfe6"/><path d="M-14 0a14 14 0 0028 0z" fill="#bfe4f4"/></g>
+                </g>
+                <ellipse cx="120" cy="92" rx="46" ry="24" fill="#fff" opacity=".35" transform="rotate(-18 120 92)"/>
+              </g>
+              <path d="M56 218 C56 106 96 48 150 48 C204 48 244 106 244 218" fill="none" stroke="#fbfeff" stroke-width="3"/>
+
+              <text x="54" y="260" font-size="7" letter-spacing="1.6" fill="#7ea9c1" font-family="Arial, sans-serif">MEMORY</text>
+              <text x="54" y="272" font-size="7" letter-spacing="1.6" fill="#7ea9c1" font-family="Arial, sans-serif">GACHA</text>
+              <path d="M218 246l4 8 8 4-8 4-4 8-4-8-8-4 8-4z" fill="#b9dced" opacity=".8"/>
+
+              <g id="gachaKnob" class="gacha-knob">
+                <circle cx="150" cy="268" r="35" fill="url(#gKnob)" stroke="#fbfeff" stroke-width="2"/>
+                <circle cx="150" cy="268" r="25" fill="#eef9ff" stroke="#9ecde3"/>
+                <rect x="146" y="248" width="8" height="40" rx="4" fill="#4f8fb5"/>
+                <circle cx="150" cy="248" r="3.2" fill="#356f92"/>
+              </g>
+
+              <rect x="112" y="311" width="76" height="44" rx="22" fill="#2f678a" opacity=".92"/>
+              <rect x="121" y="318" width="58" height="30" rx="15" fill="#173f59" opacity=".38"/>
+              <path d="M104 350q0-14 16-14h60q16 0 16 14v4q0 12-14 12h-64q-14 0-14-12z" fill="#c9e5f3" opacity=".75"/>
+              <g id="gachaDrop" opacity="0">
+                <circle cx="150" cy="338" r="13" fill="url(#gCapWarm)" stroke="#fff" stroke-width="2"/>
+                <path d="M137 338a13 13 0 0026 0z" fill="#fff" opacity=".55"/>
+              </g>
+            </svg>
+          </div>
+
+          <div class="gacha-console">
+            <div class="gacha-screen" aria-live="polite" aria-atomic="true">
+              <span class="gacha-kicker" id="gachaKicker">Today's Capsule</span>
+              <p class="gacha-text" id="gachaText">转动旋钮，看看今天会遇见哪一面。</p>
+              <span class="gacha-no" id="gachaNo">— / 20</span>
+            </div>
+            <button class="btn btn-primary gacha-btn" type="button" id="gachaBtn">
+              <span>扭一颗</span>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+            </button>
+            <p class="gacha-hint">20 颗记忆胶囊 · 抽完之前不会重复 · 抽完自动装满</p>
+          </div>
+        </div>
+
+        <div class="secret-bar">
+          <div class="secret-copy">
+            <span class="secret-kicker">Hidden Tags · 小标签</span>
+            <span class="secret-hint">冷白色覆盖 · 移入揭晓</span>
+          </div>
+          <div class="secret-row">
+            <span class="secret-tag" tabindex="0"><span>傲娇奶奶</span></span>
+            <span class="secret-tag" tabindex="0"><span>腹黑姐姐</span></span>
+            <span class="secret-tag" tabindex="0"><span>冷笑话十级大师</span></span>
+          </div>
+        </div>
+      </section>
     </section>
 
     <!-- ===== 03 音声档案（筹备） ===== -->
@@ -1979,6 +2408,99 @@
   });
 
   window.addEventListener('load', function(){ setTimeout(updateActive, 150); });
+
+  /* ---------- 记忆扭蛋 ---------- */
+  var CAPSULES = [
+    { k:'喜欢', v:'人类幼崽' },
+    { k:'觉得有意义的事情', v:'尽可能帮助别人' },
+    { k:'任何困难都能将她打败', v:'' },
+    { k:'讨厌离别，擅长逃避', v:'' },
+    { k:'最近的目标', v:'涨粉！涨粉！涨粉！' },
+    { k:'想成为的样子', v:'温柔但有棱角的……一颗树' },
+    { k:'最近喜欢的番', v:'孤独摇滚' },
+    { k:'最近单曲循环', v:'胡桃夹子' },
+    { k:'最不喜欢的人类特质', v:'傲慢' },
+    { k:'游戏偏好', v:'喜欢单机游戏和 FPS 类游戏，但很菜' },
+    { k:'喜欢的人类作家', v:'陈忠实、王尔德、王小波、木心' },
+    { k:'喜欢的人类特质', v:'善良' },
+    { k:'喜欢的动物', v:'猫猫、狗狗、六角恐龙' },
+    { k:'植物的小秘密', v:'虽然是植物，但爱吃肉类，因为不能吃同类' },
+    { k:'喜欢的颜色', v:'蓝色、绿色，和色色（×）' },
+    { k:'虚拟世界的好朋友', v:'一只猫' },
+    { k:'喜欢被夸夸', v:'' },
+    { k:'人类测量结果', v:'INFP' },
+    { k:'如果成不了最厉害的配音员', v:'那就成为最厉害的配音员的甲方' },
+    { k:'梦想', v:'成为人类世界最厉害的配音员' }
+  ];
+  var gacha = document.getElementById('gacha');
+  var gachaBtn = document.getElementById('gachaBtn');
+  var gachaText = document.getElementById('gachaText');
+  var gachaKicker = document.getElementById('gachaKicker');
+  var gachaNo = document.getElementById('gachaNo');
+  var gachaCount = document.getElementById('gachaCount');
+  var GACHA_KEY = 'wangyan-gacha-v1';
+  var drawn = [];
+  try {
+    var saved = JSON.parse(localStorage.getItem(GACHA_KEY) || '[]');
+    if (Array.isArray(saved)) {
+      saved.forEach(function(n){
+        if (typeof n === 'number' && n >= 0 && n < CAPSULES.length && drawn.indexOf(n) < 0) drawn.push(n);
+      });
+    }
+  } catch (err) { drawn = []; }
+
+  function pad2(n){ return (n < 10 ? '0' : '') + n; }
+  function saveGacha(){
+    try { localStorage.setItem(GACHA_KEY, JSON.stringify(drawn)); } catch (err) {}
+  }
+  function showGachaCount(){
+    if (gachaCount) gachaCount.textContent = pad2(drawn.length);
+  }
+  showGachaCount();
+
+  var gachaDrawing = false;
+  function revealCapsule(index) {
+    var c = CAPSULES[index];
+    if (c.v) {
+      gachaText.innerHTML = '<b>' + c.k + '</b><span>' + c.v + '</span>';
+    } else {
+      gachaText.innerHTML = '<span>' + c.k + '</span>';
+    }
+    gachaKicker.textContent = 'Memory Capsule · ' + pad2(index + 1);
+    gachaNo.textContent = pad2(index + 1) + ' / ' + CAPSULES.length;
+    showGachaCount();
+    gacha.classList.remove('is-reveal');
+    void gacha.offsetWidth;
+    gacha.classList.add('is-reveal');
+    setTimeout(function(){ gacha.classList.remove('is-reveal'); }, 540);
+  }
+
+  function drawCapsule() {
+    if (!gacha || !gachaBtn || gachaDrawing) return;
+    var pool = [];
+    for (var i = 0; i < CAPSULES.length; i++) {
+      if (drawn.indexOf(i) < 0) pool.push(i);
+    }
+    if (!pool.length) {
+      drawn = [];
+      for (var j = 0; j < CAPSULES.length; j++) pool.push(j);
+    }
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    drawn.push(pick);
+    saveGacha();
+    gachaDrawing = true;
+    gacha.classList.add('is-drawing');
+    gachaBtn.disabled = true;
+    setTimeout(function(){
+      revealCapsule(pick);
+      gacha.classList.remove('is-drawing');
+      gachaDrawing = false;
+      gachaBtn.disabled = false;
+      gachaBtn.querySelector('span').textContent = '再扭一颗';
+    }, 680);
+  }
+  if (gachaBtn) gachaBtn.addEventListener('click', drawCapsule);
+  if (drawn.length) gachaBtn.querySelector('span').textContent = '再扭一颗';
 
   /* ---------- 灯箱 ---------- */
   var shots = Array.prototype.slice.call(document.querySelectorAll('.shot'));
